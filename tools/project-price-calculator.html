@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Project Price Calculator (fixed-price quotes)</title><meta name="description" content="Turn your hour estimate into a fixed project price with a scope-creep buffer and expenses, so you stop underquoting.">
+<link rel="canonical" href="https://example.github.io/solopo/tools/project-price-calculator.html"><link rel="stylesheet" href="../assets/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance Project Price Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any"}</script></head><body>
+<header><a href="../index.html">Solopo</a><nav><a href="../tools/freelance-rate-calculator.html">Rate</a><a href="../tools/quarterly-tax-estimator.html">Taxes</a><a href="../tools/project-price-calculator.html">Quotes</a></nav></header>
+<main><h1>Freelance Project Price Calculator</h1>
+<p>Fixed-price quotes go wrong when the hour estimate is optimistic. Add a buffer, then price from your target rate.</p>
+<div class="card"><label for="h">Your estimate of hours</label><input id="h" type="number" inputmode="decimal" step="1" value="20"><label for="b">Buffer for revisions and surprises (%)</label><input id="b" type="number" inputmode="decimal" step="1" value="25"><label for="r">Your hourly rate ($)</label><input id="r" type="number" inputmode="decimal" step="1" value="75"><label for="x">Project expenses to pass on ($)</label><input id="x" type="number" inputmode="decimal" step="1" value="0">
+<div>Quote this price</div><div class="out" id="p">–</div>
+<div class="row"><span>Hours priced</span><b id="hp">–</b></div><div class="row"><span>Effective rate if the estimate is right</span><b id="er">–</b></div></div>
+<div class="card"><h2 style="margin-top:0">Want the spreadsheet version?</h2>
+<p>The Freelancer Money Kit has the rate calculator, quarterly tax tracker, invoice log and project quoting sheet as ready-to-use Excel/Google Sheets files.</p>
+<a class="btn" href="#buy-link-not-set-yet">Get the Freelancer Money Kit</a></div>
+<h2>Why a buffer</h2><p>Projects usually run over the first estimate. A 20–30% buffer means an accurate estimate gives you a better rate, and an overrun still pays fairly.</p></main>
+<footer>Solopo gives estimates for planning, not tax or legal advice. Figures are US federal, single filer, tax year 2026. Check with a tax professional. Calculations run in your browser; nothing is sent anywhere.</footer>
+<script src="../assets/calc.js"></script><script>
+function g(i){return parseFloat(document.getElementById(i).value)||0}
+function run(){var r=Solopo.projectPrice({hours:g("h"),bufferPct:g("b"),rate:g("r"),expenses:g("x")});
+document.getElementById("p").textContent="$"+Math.round(r.price).toLocaleString();
+document.getElementById("hp").textContent=r.hours.toFixed(1);document.getElementById("er").textContent="$"+r.effectiveRate.toFixed(2)+" / hour";}
+["h","b","r","x"].forEach(function(i){document.getElementById(i).addEventListener("input",run)});run();</script></body></html>

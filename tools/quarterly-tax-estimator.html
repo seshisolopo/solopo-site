@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-Employed Quarterly Tax Estimator (US, 2026)</title><meta name="description" content="Estimate federal self-employment tax, income tax and the quarterly payment to set aside as a US freelancer for tax year 2026.">
+<link rel="canonical" href="https://example.github.io/solopo/tools/quarterly-tax-estimator.html"><link rel="stylesheet" href="../assets/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Self-Employed Quarterly Tax Estimator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any"}</script></head><body>
+<header><a href="../index.html">Solopo</a><nav><a href="../tools/freelance-rate-calculator.html">Rate</a><a href="../tools/quarterly-tax-estimator.html">Taxes</a><a href="../tools/project-price-calculator.html">Quotes</a></nav></header>
+<main><h1>Self-Employed Quarterly Tax Estimator</h1>
+<p>Enter your expected net profit (income minus business expenses) for 2026. You get the federal self-employment tax, income tax, and what to pay each quarter.</p>
+<div class="card"><label for="np">Expected net profit for the year ($)</label><input id="np" type="number" inputmode="decimal" step="1" value="80000">
+<div>Set aside per quarter</div><div class="out" id="q">–</div>
+<div class="row"><span>Self-employment tax (15.3%)</span><b id="se">–</b></div>
+<div class="row"><span>Federal income tax</span><b id="it">–</b></div>
+<div class="row"><span>Total federal</span><b id="tt">–</b></div>
+<div class="row"><span>Share of profit to set aside</span><b id="pc">–</b></div>
+<p class="note">Assumes single filer, standard deduction, no other income, no credits, no state tax. Real bills differ.</p></div>
+<div class="card"><h2 style="margin-top:0">Want the spreadsheet version?</h2>
+<p>The Freelancer Money Kit has the rate calculator, quarterly tax tracker, invoice log and project quoting sheet as ready-to-use Excel/Google Sheets files.</p>
+<a class="btn" href="#buy-link-not-set-yet">Get the Freelancer Money Kit</a></div>
+<h2>What this covers</h2><p>Self-employment tax is 15.3% on 92.35% of net profit (12.4% Social Security up to the wage base, 2.9% Medicare). Half of it is deductible when computing income tax. We then subtract the 2026 standard deduction of $16,100 and apply the single-filer brackets. Estimated payments are generally due in April, June, September and January.</p>
+<p class="note">Not included: state tax, the 20% qualified business income deduction, additional Medicare tax, and the safe-harbor rules that can reduce penalties. A tax professional can cover these.</p></main>
+<footer>Solopo gives estimates for planning, not tax or legal advice. Figures are US federal, single filer, tax year 2026. Check with a tax professional. Calculations run in your browser; nothing is sent anywhere.</footer>
+<script src="../assets/calc.js"></script><script>
+function f(n){return "$"+Math.round(n).toLocaleString()}
+function run(){var e=Solopo.estimateTax(parseFloat(document.getElementById("np").value)||0);
+document.getElementById("q").textContent=f(e.quarterly);document.getElementById("se").textContent=f(e.selfEmploymentTax);
+document.getElementById("it").textContent=f(e.incomeTax);document.getElementById("tt").textContent=f(e.total);
+document.getElementById("pc").textContent=(e.setAsidePct*100).toFixed(1)+"%";}
+document.getElementById("np").addEventListener("input",run);run();</script></body></html>
