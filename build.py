@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generates the static site. Run: python3 build.py   (SITE_URL env var sets the sitemap base)."""
 import os, json
-SITE = os.environ.get("SITE_URL", "https://example.github.io/solopo").rstrip("/")
-BUY = os.environ.get("BUY_URL", "#buy-link-not-set-yet")
+SITE = os.environ.get("SITE_URL", "https://seshisolopo.github.io/solopo-site").rstrip("/")
+BUY = os.environ.get("BUY_URL", "https://solopo.gumroad.com/l/freelancer-money-kit-2026")
 PRODUCT = "Freelancer Money Kit"
 
 def page(path, title, desc, body, schema=None):
